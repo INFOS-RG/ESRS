@@ -1,0 +1,75 @@
+ESRS user study: analysis
+Input: CSV files in esrs/data
+
+1. Sample
+   Analysed participants: 150  (A 50, B 50, C 50)
+   Gender: female 81/150 (54.0%); male 69
+   Age: mean 34.2, sd 9.8, range 19-63 (n=150)
+   Countries: 5 (J 34, E 33, L 32, U 27, S 24)
+   The CSV file holds age, gender and country only; shopping frequency,
+   sustainability attitude, device and prior exposure are not in it.
+
+2. Outcome means by condition: mean (sd) n
+Metric                   A                   B                   C
+-----------------------  ------------------  ------------------  ------------------
+CTR (sustainable items)  0.210 (0.220) n=41  0.295 (0.082) n=50  0.648 (0.085) n=50
+Purchase Intention       3.167 (0.552) n=50  3.380 (0.656) n=50  3.967 (0.531) n=50
+Trust                    3.587 (0.648) n=50  3.353 (0.658) n=50  4.067 (0.543) n=50
+Perceived Transparency   2.980 (0.678) n=50  2.720 (0.644) n=50  4.287 (0.431) n=50
+   CTR undefined (no green item shown; excluded from CTR tests): A 9, B 0, C 0
+   CTR = mean over participants of clicks / green items shown.
+
+3. One-way ANOVA across A, B and C
+Metric                   F       df      p      p<0.05
+-----------------------  ------  ------  -----  ------
+CTR (sustainable items)  134.24  2, 138  <.001  yes
+Purchase Intention       25.28   2, 147  <.001  yes
+Trust                    17.30   2, 147  <.001  yes
+Perceived Transparency   99.73   2, 147  <.001  yes
+
+4. Pairwise two-sample t-tests
+   Primary: Student's t (equal variances). Sensitivity: Welch's t.
+   Bonferroni threshold for 3 comparisons: 0.05/3 = 0.0167.
+   d = (mean of first - mean of second) / pooled SD.
+Metric                   Pair    n      Diff    95% CI            t (df)       p Student  p<0.0167  p Welch  d
+-----------------------  ------  -----  ------  ----------------  -----------  ---------  --------  -------  -----
+CTR (sustainable items)  B vs A  50/41  +0.085  [+0.018, +0.152]  +2.53 (89)   0.013      yes       0.023    +0.53
+CTR (sustainable items)  C vs B  50/50  +0.353  [+0.320, +0.386]  +21.13 (98)  <.001      yes       <.001    +4.23
+CTR (sustainable items)  C vs A  50/41  +0.438  [+0.371, +0.505]  +12.95 (89)  <.001      yes       <.001    +2.73
+Purchase Intention       B vs A  50/50  +0.213  [-0.027, +0.454]  +1.76 (98)   0.082      no        0.082    +0.35
+Purchase Intention       C vs B  50/50  +0.587  [+0.350, +0.824]  +4.91 (98)   <.001      yes       <.001    +0.98
+Purchase Intention       C vs A  50/50  +0.800  [+0.585, +1.015]  +7.38 (98)   <.001      yes       <.001    +1.48
+Trust                    B vs A  50/50  -0.233  [-0.492, +0.026]  -1.79 (98)   0.077      no        0.077    -0.36
+Trust                    C vs B  50/50  +0.713  [+0.474, +0.953]  +5.91 (98)   <.001      yes       <.001    +1.18
+Trust                    C vs A  50/50  +0.480  [+0.243, +0.717]  +4.02 (98)   <.001      yes       <.001    +0.80
+Perceived Transparency   B vs A  50/50  -0.260  [-0.522, +0.002]  -1.97 (98)   0.052      no        0.052    -0.39
+Perceived Transparency   C vs B  50/50  +1.567  [+1.349, +1.784]  +14.30 (98)  <.001      yes       <.001    +2.86
+Perceived Transparency   C vs A  50/50  +1.307  [+1.081, +1.532]  +11.50 (98)  <.001      yes       <.001    +2.30
+
+5. Explanation types, condition C (impressions pooled over participants)
+Explanation type  Impressions  Green  Clicks  Click rate
+----------------  -----------  -----  ------  ----------
+environmental     1500         1500   972     0.648
+   Only one explanation type occurs in the data, so no comparison is possible.
+
+   Exploratory C-only ratings (descriptive only; not tested):
+Statement       C mean (sd) n
+--------------  ------------------
+Persuasiveness  4.400 (0.571) n=50
+Specificity     4.540 (0.542) n=50
+Coherence       4.160 (0.510) n=50
+Fidelity        4.320 (0.513) n=50
+
+6. Data checks
+   Items shown per participant and task: min 10, max 10 (design: 10)
+   Distinct item sets per condition and task: min 13, max 44
+   Green share of impressions: A 24.7%, B 100.0%, C 100.0%
+   Rows where is_green disagrees with eco_score > TAU (0.7): 0
+   Participants with no green item shown: 9. Their CTR is undefined
+   and they are excluded from the CTR tests. For reference only: if they were
+   counted as CTR 0, the mean CTR of A would be 0.172 (not used).
+   Participants with a missing item in a construct: 0
+   Per-item C ratings file: 1500 rows, 50 participants.
+   Participants whose per-item means differ from their participant-level C ratings: 50 of 50 (max gap 1.67).
+   The per-item file is not used in any test.
+

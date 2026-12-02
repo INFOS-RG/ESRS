@@ -1,0 +1,14 @@
+== esrs/results/offline  (10 seeds; encoder backend=numpy)
+   dataset: avg_eco 0.690 +- 0.000  GIR 0.456 +- 0.000
+   system                      P              NDCG            AvgEco               GIR
+   Std RS         0.401 +- 0.016    0.437 +- 0.018    0.737 +- 0.005    0.711 +- 0.027
+   PostFilter     0.343 +- 0.013    0.349 +- 0.013    0.779 +- 0.002    0.834 +- 0.016
+   ESRS           0.513 +- 0.020    0.554 +- 0.023    0.781 +- 0.004    0.922 +- 0.018
+   paired ESRS - Std RS / ESRS - PostFilter (mean diff, p)
+     P        +0.112 (p=0.000)   +0.169 (p=0.000)
+     AvgEco   +0.044 (p=0.000)   +0.002 (p=0.081)
+     GIR      +0.211 (p=0.000)   +0.088 (p=0.000)
+   relevance sources, P@10 relevance only: popularity 0.679 +- 0.006, matrix factorization 0.677 +- 0.008
+   full catalog P@10 ESRS 0.049 +- 0.008
+   ESRS explanation shares: environmental 0.922 +- 0.018
+

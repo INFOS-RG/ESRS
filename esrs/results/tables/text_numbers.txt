@@ -1,0 +1,16 @@
+seeds 10
+spearman_eco_interactions 0.3541
+spearman_price_interactions 0.3076
+share_items_interacted 0.6772
+q75 0.7318
+corr_eco_price -0.0426
+share_sav_gt_theta 0.1686
+share_pops_gt_theta 0.0006
+min_distinct_items 8.0000
+spearman_eco_index_by_cat -0.565 -0.585 -0.545
+expl_types economic=0.0092 environmental=0.9218 transparent=0.0690
+expl_types_std economic=0.0406 environmental=0.7106 transparent=0.2488
+inference_ms_median 0.119
+split train=700.0 val=147.1 test=146.8
+full_catalog Std RS P=0.0325+-0.0044 AvgEco=0.7459+-0.0064 GIR=0.7577+-0.0320
+full_catalog ESRS P=0.0487+-0.0080 AvgEco=0.8249+-0.0076 GIR=0.9901+-0.0072
